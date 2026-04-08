@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NETFILEX — Stream Everything</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060610;--bg2:#0a0a18;--bg3:#0f0f22;
+  --card:#12122a;--card-h:#181836;
+  --text:#f2f0f8;--t2:rgba(242,240,248,.56);--t3:rgba(242,240,248,.3);--t4:rgba(242,240,248,.12);
+  --cr:#e6284a;--crh:#ff3d62;--crg:rgba(230,40,74,.22);
+  --or:#f0832e;--org:rgba(240,131,46,.16);
+  --mu:#7c4dff;--muh:#a07cff;--mug:rgba(124,77,255,.2);
+  --te:#06b6d4;--teg:rgba(6,182,212,.16);
+  --gr:#22c55e;--gd:#f59e0b;
+  --bdr:rgba(255,255,255,.06);--bdh:rgba(255,255,255,.14);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 70% 50% at 10% 0%,rgba(230,40,74,.04),transparent),
+  radial-gradient(ellipse 50% 40% at 90% 100%,rgba(124,77,255,.035),transparent),
+  radial-gradient(ellipse 40% 30% at 50% 50%,rgba(6,182,212,.02),transparent)}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:5px;height:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:10px}
+
+.ls{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
+.lb{position:absolute;inset:0;overflow:hidden}
+.lb img{width:100%;height:100%;object-fit:cover;filter:brightness(.15) saturate(.35) blur(1px)}
+.lb::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(230,40,74,.12),rgba(6,6,16,.97) 70%)}
+.lc{position:relative;z-index:1;background:rgba(15,15,34,.85);backdrop-filter:blur(40px);border:1px solid var(--bdr);border-radius:18px;padding:44px 36px;width:400px;max-width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.ll{font-family:'Instrument Serif',serif;font-size:36px;color:var(--cr);text-align:center;margin-bottom:4px;text-shadow:0 0 50px var(--crg)}
+.lsu{text-align:center;font-size:13px;color:var(--t3);margin-bottom:30px}
+.lf{margin-bottom:16px}
+.lf label{display:block;font-size:10px;font-weight:700;color:var(--t3);margin-bottom:5px;letter-spacing:.1em;text-transform:uppercase}
+.lf input{width:100%;padding:13px 15px;background:rgba(255,255,255,.035);border:1px solid var(--bdr);border-radius:10px;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:all .3s}
+.lf input::placeholder{color:var(--t4)}
+.lf input:focus{border-color:var(--cr);background:rgba(230,40,74,.04);box-shadow:0 0 0 4px rgba(230,40,74,.06)}
+.lbn{width:100%;padding:14px;background:linear-gradient(135deg,var(--cr),var(--or));color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:all .3s;margin-top:6px;font-family:'Inter',sans-serif;letter-spacing:.01em}
+.lbn:hover{transform:translateY(-2px);box-shadow:0 10px 35px var(--crg)}
+.lbn:active{transform:scale(.97)}
+.ler{font-size:11px;color:var(--cr);margin-top:-6px;margin-bottom:8px;display:none}
+.lal{text-align:center;margin-top:18px;font-size:12px;color:var(--t3)}
+.lal a{color:var(--t2);cursor:pointer;transition:color .3s}
+.lal a:hover{color:var(--cr)}
+.lck{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.lck input{accent-color:var(--cr);width:14px;height:14px;cursor:pointer}
+.lck label{font-size:12px;color:var(--t3);cursor:pointer}
+
+.nb{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 48px;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+.nb.sc{background:rgba(6,6,16,.94);backdrop-filter:blur(24px);padding:10px 48px;border-bottom:1px solid var(--bdr)}
+.nl{display:flex;align-items:center;gap:28px}
+.lgo{font-family:'Instrument Serif',serif;font-size:28px;font-weight:700;color:var(--cr);text-decoration:none;text-shadow:0 0 35px var(--crg);letter-spacing:-.01em}
+.nt{display:flex;gap:2px}
+.ntb{color:var(--t3);font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:8px;transition:all .3s;cursor:pointer;background:none;border:none;font-family:'Inter',sans-serif;white-space:nowrap;position:relative}
+.ntb:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.ntb.ac{color:var(--text);background:rgba(255,255,255,.07)}
+.ntb.ac::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:16px;height:2px;background:var(--cr);border-radius:2px}
+.ntb .badge{position:absolute;top:2px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--gr);box-shadow:0 0 6px rgba(34,197,94,.5)}
+.nr{display:flex;align-items:center;gap:10px}
+.ni{color:var(--t3);cursor:pointer;transition:all .3s;font-size:19px;background:none;border:none;padding:4px;border-radius:8px}
+.ni:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.na{width:30px;height:30px;border-radius:8px;border:2px solid var(--bdr);overflow:hidden;cursor:pointer;transition:all .3s;flex-shrink:0}
+.na:hover{border-color:var(--cr);box-shadow:0 0 12px var(--crg)}
+.na img{width:100%;height:100%;object-fit:cover}
+.mob-btn{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer}
+
+.search-ov{position:fixed;inset:0;z-index:1500;background:rgba(6,6,16,.92);backdrop-filter:blur(20px);display:none;align-items:flex-start;justify-content:center;padding:120px 48px 48px;opacity:0;transition:opacity .3s}
+.search-ov.show{display:flex;opacity:1}
+.search-box{width:100%;max-width:600px}
+.search-box input{width:100%;padding:18px 24px;background:rgba(255,255,255,.05);border:1px solid var(--bdh);border-radius:14px;color:var(--text);font-size:18px;font-family:'Inter',sans-serif;outline:none;transition:all .3s}
+.search-box input::placeholder{color:var(--t3)}
+.search-box input:focus{border-color:var(--cr);box-shadow:0 0 0 4px rgba(230,40,74,.08)}
+.search-close{position:absolute;top:24px;right:48px;background:none;border:none;color:var(--t3);font-size:28px;cursor:pointer;transition:color .3s}
+.search-close:hover{color:var(--text)}
+.search-results{margin-top:24px;max-height:50vh;overflow-y:auto}
+.search-results h3{font-size:12px;font-weight:700;color:var(--t3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.sr-item{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:10px;cursor:pointer;transition:all .2s}
+.sr-item:hover{background:rgba(255,255,255,.04)}
+.sr-item img{width:50px;height:32px;border-radius:5px;object-fit:cover;flex-shrink:0}
+.sr-item .sr-t{font-size:14px;font-weight:600}
+.sr-item .sr-s{font-size:11px;color:var(--t3)}
+.sr-item .sr-type{margin-left:auto;font-size:10px;font-weight:600;color:var(--t4);border:1px solid var(--bdr);padding:2px 8px;border-radius:4px}
+
+.hero{position:relative;width:100%;min-height:100vh;display:flex;align-items:flex-end;padding:0 48px 100px;overflow:hidden}
+.hbg{position:absolute;inset:0}
+.hbg img{width:100%;height:100%;object-fit:cover;filter:brightness(.26) contrast(1.1) saturate(.75)}
+.hgb{position:absolute;bottom:0;left:0;right:0;height:72%;background:linear-gradient(to top,var(--bg),rgba(6,6,16,.84) 38%,transparent);z-index:1}
+.hgr{position:absolute;top:0;right:0;bottom:0;width:50%;background:linear-gradient(to left,rgba(6,6,16,.55),transparent);z-index:1}
+.hc{position:relative;z-index:2;max-width:560px}
+.hbdg{display:inline-flex;align-items:center;gap:7px;background:rgba(230,40,74,.1);border:1px solid rgba(230,40,74,.2);padding:5px 13px;border-radius:5px;font-size:10px;font-weight:700;color:var(--cr);letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px;animation:ci 1.2s cubic-bezier(.25,1,.5,1) both}
+.hbdg .dt{width:5px;height:5px;border-radius:50%;background:var(--cr);box-shadow:0 0 8px var(--crg);animation:pdot 2s ease-in-out infinite}
+.ht{font-family:'Instrument Serif',serif;font-size:clamp(42px,6.5vw,80px);font-weight:700;line-height:.94;letter-spacing:-.035em;margin-bottom:16px;animation:ci 1.2s cubic-bezier(.25,1,.5,1) .1s both}
+.hm{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;animation:ci 1.2s cubic-bezier(.25,1,.5,1) .2s both}
+.hm span{font-size:12px;color:var(--t3)}
+.hm .mr{color:var(--gr);font-weight:600}
+.hm .sp{color:var(--t4)}
+.hm .tg{border:1px solid var(--bdr);padding:2px 9px;border-radius:3px;font-size:10px}
+.hd{font-size:14px;color:var(--t2);line-height:1.7;margin-bottom:26px;max-width:460px;animation:ci 1.2s cubic-bezier(.25,1,.5,1) .3s both}
+.hbtns{display:flex;align-items:center;gap:12px;animation:ci 1.2s cubic-bezier(.25,1,.5,1) .4s both}
+.bp{display:inline-flex;align-items:center;gap:9px;background:#fff;color:#000;border:none;padding:12px 28px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s;font-family:'Inter',sans-serif}
+.bp:hover{background:rgba(255,255,255,.88);transform:scale(1.04);box-shadow:0 8px 25px rgba(255,255,255,.15)}
+.bp .iconify{font-size:20px}
+.bi{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);backdrop-filter:blur(10px);color:#fff;border:1px solid var(--bdr);padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;font-family:'Inter',sans-serif}
+.bi:hover{background:rgba(255,255,255,.12);border-color:var(--bdh)}
+.bi .iconify{font-size:18px}
+.hmu{position:absolute;bottom:100px;right:48px;z-index:10;width:36px;height:36px;border-radius:50%;border:1px solid var(--bdr);background:rgba(0,0,0,.5);backdrop-filter:blur(8px);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s}
+.hmu:hover{border-color:var(--bdh);background:rgba(0,0,0,.7)}
+.abg{position:absolute;bottom:110px;left:48px;z-index:10;border-left:3px solid var(--t4);padding:3px 11px;font-size:13px;color:var(--t4)}
+
+.cs{padding:0 48px;position:relative;z-index:5}
+.crw{margin-bottom:40px}
+.rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.rti{font-family:'Instrument Serif',serif;font-size:21px;font-weight:500;letter-spacing:-.01em}
+.rsa{font-size:11px;color:var(--t3);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;transition:color .3s;display:flex;align-items:center;gap:3px}
+.rsa:hover{color:var(--text)}
+.sl{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-ms-overflow-style:none;scrollbar-width:none}
+.sl::-webkit-scrollbar{display:none}
+
+.cd{flex-shrink:0;scroll-snap-align:start;width:225px;border-radius:8px;overflow:hidden;position:relative;cursor:pointer;transition:all .45s cubic-bezier(.25,1,.5,1);border:1px solid transparent}
+.cd:hover{transform:scale(1.08);z-index:10;border-color:var(--bdh);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.cd img{width:100%;height:128px;object-fit:cover;transition:filter .5s}
+.cd:hover img{filter:brightness(1.12)}
+.cov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.96),rgba(0,0,0,.3) 50%,transparent);opacity:0;transition:opacity .4s;display:flex;flex-direction:column;justify-content:flex-end;padding:13px}
+.cd:hover .cov{opacity:1}
+.cot{font-size:12px;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.com{font-size:10px;color:var(--t3);display:flex;align-items:center;gap:5px}
+.com .mm{color:var(--gr);font-weight:600}
+.coa{display:flex;align-items:center;gap:5px;margin-top:9px}
+.cb{width:28px;height:28px;border-radius:50%;border:1px solid var(--bdr);background:rgba(18,18,42,.9);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;backdrop-filter:blur(4px)}
+.cb:hover{border-color:#fff;background:rgba(255,255,255,.1);transform:scale(1.1)}
+.cb.pb{background:#fff;color:#000;border:none}
+.cb.pb:hover{background:rgba(255,255,255,.88)}
+
+.cwc{flex-shrink:0;scroll-snap-align:start;width:225px;border-radius:8px;overflow:hidden;position:relative;cursor:pointer;transition:all .45s cubic-bezier(.25,1,.5,1);border:1px solid transparent}
+.cwc:hover{transform:scale(1.08);z-index:10;border-color:var(--bdh)}
+.cwc img{width:100%;height:128px;object-fit:cover}
+.cwp{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.1)}
+.cwpb{height:100%;background:linear-gradient(90deg,var(--cr),var(--or));border-radius:0 2px 2px 0}
+.cwi{position:absolute;bottom:4px;left:0;right:0;padding:9px 11px;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);opacity:0;transition:opacity .3s}
+.cwc:hover .cwi{opacity:1}
+.cwit{font-size:11px;font-weight:600}
+.cwis{font-size:9px;color:var(--t3)}
+
+.t10{flex-shrink:0;display:flex;align-items:flex-end;cursor:pointer}
+.t10n{font-family:'Instrument Serif',serif;font-size:125px;font-weight:700;line-height:.76;color:transparent;-webkit-text-stroke:1.5px var(--t4);margin-right:-16px;position:relative;z-index:1;font-style:italic;transition:all .4s;user-select:none}
+.t10:hover .t10n{-webkit-text-stroke-color:var(--cr);transform:scale(1.05)}
+.t10i{width:115px;height:172px;border-radius:8px;object-fit:cover;position:relative;z-index:2;transition:all .45s cubic-bezier(.25,1,.5,1);box-shadow:0 6px 28px rgba(0,0,0,.5)}
+.t10:hover .t10i{transform:scale(1.06);box-shadow:0 12px 40px rgba(0,0,0,.7)}
+
+.wc{flex-shrink:0;scroll-snap-align:start;width:310px;border-radius:10px;overflow:hidden;position:relative;cursor:pointer;transition:all .45s cubic-bezier(.25,1,.5,1);border:1px solid transparent}
+.wc:hover{transform:scale(1.04);z-index:10;border-color:var(--bdh);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.wc img{width:100%;height:175px;object-fit:cover;transition:filter .5s}
+.wc:hover img{filter:brightness(1.14)}
+.wov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.94),rgba(0,0,0,.15) 40%,transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:15px}
+.wc:hover .wov{background:linear-gradient(to top,rgba(0,0,0,.97),rgba(0,0,0,.4) 40%,transparent)}
+.wvt{font-size:15px;font-weight:700;margin-bottom:4px}
+.wvm{font-size:11px;color:var(--t3);display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.wvm .mm{color:var(--gr);font-weight:600}
+.wvd{font-size:10px;color:var(--t3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.wvtag{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.wvtag span{font-size:9px;border:1px solid var(--bdr);padding:2px 8px;border-radius:4px;color:var(--t3);transition:all .2s}
+.wc:hover .wvtag span{border-color:var(--bdh)}
+.s-badge{position:absolute;top:9px;right:9px;z-index:3;display:flex;gap:5px}
+.sb-season{padding:3px 9px;border-radius:5px;font-size:10px;font-weight:600;color:var(--t2);background:rgba(0,0,0,.65);backdrop-filter:blur(8px);border:1px solid var(--bdr)}
+.sb-new{padding:3px 9px;border-radius:5px;font-size:9px;font-weight:700;color:#fff;background:var(--cr);letter-spacing:.04em}
+.sb-dur{padding:3px 9px;border-radius:5px;font-size:10px;font-weight:600;color:var(--t3);background:rgba(0,0,0,.65);backdrop-filter:blur(8px);border:1px solid var(--bdr)}
+
+.pv{display:none;padding:105px 48px 50px;min-height:100vh;position:relative;z-index:5}
+.pv.act{display:block}
+.pvh{margin-bottom:30px}
+.pvh h1{font-family:'Instrument Serif',serif;font-size:40px;font-weight:700;letter-spacing:-.025em;margin-bottom:6px}
+.pvh p{font-size:14px;color:var(--t3)}
+.gtabs{display:flex;gap:7px;margin-bottom:32px;flex-wrap:wrap}
+.gtab{padding:8px 18px;border-radius:22px;border:1px solid var(--bdr);background:transparent;color:var(--t3);font-size:12px;font-weight:500;cursor:pointer;transition:all .3s;font-family:'Inter',sans-serif}
+.gtab:hover{border-color:var(--bdh);color:var(--text);background:rgba(255,255,255,.03)}
+.gtab.ac{background:var(--cr);border-color:var(--cr);color:#fff;box-shadow:0 4px 16px var(--crg)}
+
+.ms{margin-bottom:40px}
+.ms-title{font-family:'Instrument Serif',serif;font-size:21px;font-weight:500;margin-bottom:15px;display:flex;align-items:center;gap:10px}
+.ms-title .iconify{font-size:22px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.sc{display:flex;align-items:center;gap:13px;padding:11px 15px;background:rgba(255,255,255,.02);border:1px solid var(--bdr);border-radius:12px;cursor:pointer;transition:all .35s;position:relative;overflow:hidden}
+.sc:hover{background:rgba(124,77,255,.05);border-color:rgba(124,77,255,.2);transform:translateX(4px);box-shadow:0 4px 20px rgba(124,77,255,.08)}
+.sc::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--mu);opacity:0;transition:opacity .3s}
+.sc:hover::after{opacity:1}
+.sc-art{width:50px;height:50px;border-radius:10px;object-fit:cover;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.sc-info{flex:1;min-width:0}
+.sc-t{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-a{font-size:11px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-meta{display:flex;align-items:center;gap:10px;margin-top:2px}
+.sc-dur{font-size:10px;color:var(--t4)}
+.sc-album{font-size:10px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-play{width:36px;height:36px;border-radius:50%;background:var(--mu);border:none;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;flex-shrink:0;opacity:0;transform:scale(.8)}
+.sc:hover .sc-play{opacity:1;transform:scale(1)}
+.sc-play:hover{background:var(--muh);transform:scale(1.1)!important;box-shadow:0 4px 16px var(--mug)}
+
+.plg{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px;margin-bottom:32px}
+.plc{border-radius:12px;overflow:hidden;cursor:pointer;transition:all .45s cubic-bezier(.25,1,.5,1);position:relative;border:1px solid transparent}
+.plc:hover{transform:translateY(-6px);border-color:rgba(124,77,255,.25);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.plc img{width:100%;height:185px;object-fit:cover;transition:filter .4s}
+.plc:hover img{filter:brightness(1.12)}
+.plo{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:15px}
+.pln{font-size:14px;font-weight:700;margin-bottom:2px}
+.plcnt{font-size:10px;color:var(--t3)}
+.plp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.7);width:48px;height:48px;border-radius:50%;background:var(--mu);border:none;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:all .35s;box-shadow:0 8px 25px var(--mug)}
+.plc:hover .plp{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+.np{position:fixed;bottom:0;left:0;right:0;z-index:900;height:76px;background:rgba(10,10,24,.96);backdrop-filter:blur(28px);border-top:1px solid var(--bdr);display:none;align-items:center;padding:0 48px;gap:18px;transform:translateY(100%);transition:transform .5s cubic-bezier(.25,1,.5,1)}
+.np.show{display:flex;transform:translateY(0)}
+.np-art{width:50px;height:50px;border-radius:8px;object-fit:cover;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.np-info{flex:0 0 200px}
+.np-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-artist{font-size:11px;color:var(--t3)}
+.np-ctrl{display:flex;align-items:center;gap:18px;flex:1;justify-content:center}
+.np-b{background:none;border:none;color:var(--t2);font-size:20px;cursor:pointer;transition:all .2s;padding:4px}
+.np-b:hover{color:var(--text);transform:scale(1.1)}
+.np-b.main{font-size:34px;color:var(--text)}
+.np-b.main:hover{color:var(--mu);transform:scale(1.1)}
+.np-prog{flex:0 0 280px;display:flex;align-items:center;gap:10px}
+.np-bar{flex:1;height:3px;background:rgba(255,255,255,.08);border-radius:3px;cursor:pointer;position:relative;overflow:hidden}
+.np-fill{height:100%;background:linear-gradient(90deg,var(--mu),var(--te));border-radius:3px;width:35%;transition:width .3s}
+.np-time{font-size:10px;color:var(--t4);white-space:nowrap;font-variant-numeric:tabular-nums}
+.np-vol{display:flex;align-items:center;gap:7px;flex:0 0 110px;justify-content:flex-end}
+.np-vol .iconify{font-size:16px;color:var(--t3)}
+.np-vbar{width:65px;height:3px;background:rgba(255,255,255,.08);border-radius:3px;cursor:pointer}
+.np-vfill{height:100%;background:var(--t3);border-radius:3px;width:70%}
+
+.fb{margin:16px 48px 40px;position:relative;border-radius:14px;overflow:hidden;height:370px;cursor:pointer;transition:all .5s;border:1px solid var(--bdr)}
+.fb:hover{transform:scale(1.005);border-color:var(--bdh);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.fb img{width:100%;height:100%;object-fit:cover;filter:brightness(.4);transition:filter .5s}
+.fb:hover img{filter:brightness(.46)}
+.fbo{position:absolute;inset:0;background:linear-gradient(to right,rgba(6,6,16,.94),rgba(6,6,16,.3) 55%,transparent);display:flex;align-items:center;padding:0 56px}
+.fbc{max-width:420px}
+.fbl{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.fbt{font-family:'Instrument Serif',serif;font-size:40px;font-weight:700;line-height:1;margin-bottom:10px}
+.fbd{font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:22px}
+
+.cta{padding:65px 48px;text-align:center;position:relative}
+.cta::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:35%;height:1px;background:linear-gradient(to right,transparent,var(--bdh),transparent)}
+.ctag{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:450px;height:300px;background:radial-gradient(ellipse,var(--crg),transparent 70%);pointer-events:none;opacity:.35}
+.cta h2{font-family:'Instrument Serif',serif;font-size:clamp(32px,4.5vw,56px);font-weight:700;line-height:1;margin-bottom:18px;letter-spacing:-.03em;position:relative}
+.cta h2 em{font-style:italic;color:var(--cr)}
+.cta p{font-size:15px;color:var(--t2);margin-bottom:30px;max-width:440px;margin-left:auto;margin-right:auto;position:relative}
+.ctaf{display:flex;align-items:center;gap:11px;max-width:440px;margin:0 auto;position:relative}
+.ctaf input{flex:1;padding:14px 18px;background:rgba(255,255,255,.035);border:1px solid var(--bdr);border-radius:10px;color:#fff;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:all .3s}
+.ctaf input::placeholder{color:var(--t4)}
+.ctaf input:focus{border-color:var(--cr);box-shadow:0 0 0 4px rgba(230,40,74,.06)}
+.ctaf button{padding:14px 28px;background:linear-gradient(135deg,var(--cr),var(--or));color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s;white-space:nowrap;font-family:'Inter',sans-serif}
+.ctaf button:hover{transform:scale(1.03);box-shadow:0 8px 28px var(--crg)}
+
+.faq{padding:32px 48px 65px;max-width:730px;margin:0 auto}
+.faq h2{font-family:'Instrument Serif',serif;font-size:34px;font-weight:500;text-align:center;margin-bottom:34px}
+.fi{border:1px solid var(--bdr);border-radius:10px;margin-bottom:10px;overflow:hidden;transition:all .3s}
+.fi:hover,.fi.ac{border-color:var(--bdh);background:rgba(255,255,255,.01)}
+.fq{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;transition:background .3s}
+.fq:hover{background:rgba(255,255,255,.02)}
+.fq span{font-size:14px;font-weight:500}
+.fq .iconify{font-size:21px;color:var(--t3);transition:transform .4s}
+.fi.ac .fq .iconify{transform:rotate(45deg)}
+.fa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.25,1,.5,1),padding .3s;padding:0 22px}
+.fi.ac .fa{max-height:200px;padding:0 22px 18px}
+.fa p{font-size:13px;color:var(--t2);line-height:1.7}
+
+.ft{padding:48px 48px 32px;border-top:1px solid var(--bdr);position:relative;z-index:5}
+.fts{display:flex;gap:18px;margin-bottom:22px}
+.fts a{color:var(--t3);font-size:18px;transition:all .3s;text-decoration:none}
+.fts a:hover{color:var(--cr);transform:translateY(-3px)}
+.ftl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ftl a{font-size:10px;color:var(--t3);text-decoration:none;transition:color .3s;padding:3px 0}
+.ftl a:hover{color:var(--t2)}
+.ftc{font-size:9px;color:var(--t4);margin-top:24px}
+
+.mo{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.mo.sh{display:flex;opacity:1}
+.md{background:var(--bg2);border:1px solid var(--bdr);border-radius:18px;width:550px;max-width:94vw;max-height:86vh;overflow-y:auto;padding:0;transform:scale(.94);transition:transform .35s cubic-bezier(.25,1,.5,1)}
+.mo.sh .md{transform:scale(1)}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;border-bottom:1px solid var(--bdr);position:sticky;top:0;background:var(--bg2);z-index:1;border-radius:18px 18px 0 0}
+.mh h2{font-size:19px;font-weight:700}
+.mcl{background:none;border:none;color:var(--t3);font-size:24px;cursor:pointer;transition:color .3s;padding:4px}
+.mcl:hover{color:var(--text)}
+.mbd{padding:24px 28px}
+.sgrp{margin-bottom:26px}
+.sgrpt{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin-bottom:13px}
+.sitem{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.025)}
+.sitem:last-child{border-bottom:none}
+.slab{font-size:13px;font-weight:500}
+.ssub{font-size:11px;color:var(--t3);margin-top:2px}
+.tgl{width:44px;height:24px;border-radius:12px;background:rgba(255,255,255,.08);position:relative;cursor:pointer;transition:background .3s;flex-shrink:0}
+.tgl.on{background:var(--cr)}
+.tgl::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.tgl.on::after{transform:translateX(20px)}
+.sel{background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:8px;color:var(--text);padding:8px 12px;font-size:12px;font-family:'Inter',sans-serif;outline:none;cursor:pointer;transition:border-color .3s}
+.sel:focus{border-color:var(--cr)}
+.sel option{background:var(--bg2)}
+.prow{display:flex;align-items:center;gap:15px;padding:16px;background:rgba(255,255,255,.02);border:1px solid var(--bdr);border-radius:12px;margin-bottom:18px}
+.pavt{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--cr),var(--mu));display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;flex-shrink:0}
+.pinf{flex:1}
+.pnm{font-size:16px;font-weight:700}
+.pem{font-size:11px;color:var(--t3);margin-top:2px}
+.ppl{font-size:11px;color:var(--cr);font-weight:600;margin-top:3px}
+.sout{width:100%;padding:12px;background:rgba(230,40,74,.07);border:1px solid rgba(230,40,74,.15);border-radius:10px;color:var(--cr);font-size:13px;font-weight:600;cursor:pointer;transition:all .3s;font-family:'Inter',sans-serif;margin-top:8px}
+.sout:hover{background:rgba(230,40,74,.14);border-color:rgba(230,40,74,.3)}
+
+.toast{position:fixed;bottom:96px;right:26px;z-index:9999;background:rgba(15,15,34,.96);backdrop-filter:blur(20px);border:1px solid var(--bdr);border-radius:12px;padding:13px 22px;display:flex;align-items:center;gap:10px;transform:translateY(100px);opacity:0;transition:all .5s cubic-bezier(.25,1,.5,1);pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto}
+.toast .iconify{font-size:18px;color:var(--gr)}
+.toast span{font-size:12.5px;color:var(--t2)}
+
+@keyframes ci{0%{opacity:0;clip-path:inset(0 0 100% 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes pdot{0%,100%{opacity:1;box-shadow:0 0 8px var(--crg)}50%{opacity:.35;box-shadow:none}}
+@keyframes fiu{0%{opacity:0;transform:translateY(28px)}100%{opacity:1;transform:translateY(0)}}
+.fu{opacity:0;animation:fiu .8s cubic-bezier(.25,1,.5,1) forwards}
+
+@media(max-width:768px){
+  .nb{padding:13px 18px}.nb.sc{padding:9px 18px}.nt{display:none}.mob-btn{display:block}
+  .hero{padding:0 18px 88px;min-height:88vh}.ht{font-size:40px}
+  .hbtns{flex-direction:column;align-items:flex-start}.bp,.bi{width:100%;justify-content:center}
+  .hmu{right:18px;bottom:88px}.abg{left:18px;bottom:95px}
+  .cs{padding:0 18px}.cd,.cwc{width:148px}.cd img,.cwc img{height:84px}.cov{display:none}
+  .cwi{opacity:1}.wc{width:255px}.wc img{height:140px}
+  .fb{margin:16px 18px 32px;height:230px}.fbo{padding:0 22px}.fbt{font-size:26px}
+  .cta{padding:48px 18px}.ctaf{flex-direction:column}.ctaf input,.ctaf button{width:100%}
+  .faq{padding:32px 18px 48px}.ft{padding:38px 18px 28px}.ftl{grid-template-columns:repeat(2,1fr)}
+  .t10n{font-size:82px}.t10i{width:90px;height:135px}
+  .pv{padding:95px 18px 40px}.pvh h1{font-size:30px}
+  .sg{grid-template-columns:1fr}.plg{grid-template-columns:repeat(2,1fr)}
+  .np{padding:0 18px;gap:12px}.np-info{flex:0 0 110px}.np-prog{display:none}.np-vol{display:none}
+  .lc{padding:32px 24px}
+  .search-ov{padding:100px 18px 18px}
+}
+</style>
+</head>
+<body>
+
+<div class="ls" id="loginScreen">
+  <div class="lb"><img src="https://picsum.photos/seed/nfxlogin9/1920/1080.jpg" alt=""/></div>
+  <div class="lc">
+    <div class="ll">NETFILEX</div>
+    <p class="lsu">Sign in to continue streaming</p>
+    <form onsubmit="return doLogin(event)">
+      <div class="lf"><label>Email</label><input type="email" id="le" placeholder="you@example.com" required/></div>
+      <div class="lf"><label>Password</label><input type="password" id="lp" placeholder="Enter password" required/></div>
+      <div class="ler" id="lerr">Invalid credentials. Try again.</div>
+      <div class="lck"><input type="checkbox" checked/><label>Remember me</label></div>
+      <button type="submit" class="lbn">Sign In</button>
+    </form>
+    <div class="lal">New to NETFILEX? <a onclick="doLogin(null)">Start free trial</a></div>
+  </div>
+</div>
+
+<div class="search-ov" id="searchOv">
+  <button class="search-close" onclick="closeSearch()"><span class="iconify" data-icon="mdi:close"></span></button>
+  <div class="search-box">
+    <input type="text" placeholder="Search movies, shows, songs..." id="searchIn" oninput="doSearch(this.value)"/>
+    <div class="search-results" id="searchRes"></div>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+<nav class="nb" id="nb">
+  <div class="nl">
+    <a href="#" class="lgo" onclick="go('home');return false">NETFILEX</a>
+    <div class="nt">
+      <button class="ntb ac" data-p="home" onclick="go('home')">Home</button>
+      <button class="ntb" data-p="tv" onclick="go('tv')">TV Shows</button>
+      <button class="ntb" data-p="movies" onclick="go('movies')">Movies</button>
+      <button class="ntb" data-p="new" onclick="go('new')">New & Popular</button>
+      <button class="ntb" data-p="music" onclick="go('music')">Music<span class="badge"></span></button>
+      <button class="ntb" data-p="list" onclick="go('list')">My List</button>
+    </div>
+  </div>
+  <div class="nr">
+    <button class="ni" onclick="openSearch()"><span class="iconify" data-icon="mdi:magnify"></span></button>
+    <button class="ni" onclick="toast('No new notifications')"><span class="iconify" data-icon="mdi:bell-outline"></span></button>
+    <button class="ni" onclick="openSet()"><span class="iconify" data-icon="mdi:cog-outline"></span></button>
+    <div class="na" onclick="openSet()"><img src="https://picsum.photos/seed/nfxu88/64/64.jpg" alt=""/></div>
+    <button class="mob-btn" onclick="document.querySelector('.nt').style.display=document.querySelector('.nt').style.display==='flex'?'none':'flex'"><span class="iconify" data-icon="mdi:menu"></span></button>
+  </div>
+</nav>
+
+<div id="v-home">
+  <section class="hero">
+    <div class="hbg"><img src="https://picsum.photos/seed/shadowproto44/1920/1080.jpg" alt=""/><div class="hgb"></div><div class="hgr"></div></div>
+    <div class="hc">
+      <div class="hbdg"><span class="dt"></span> NETFILEX ORIGINAL</div>
+      <h1 class="ht">Shadow<br>Protocol</h1>
+      <div class="hm"><span class="mr">98% Match</span><span class="sp">|</span><span>2025</span><span class="sp">|</span><span>2h 14m</span><span class="sp">|</span><span class="tg">U/A 16+</span></div>
+      <p class="hd">A rogue intelligence agent uncovers a global conspiracy threatening the world's digital infrastructure. Racing against time through a web of betrayal and deception.</p>
+      <div class="hbtns">
+        <button class="bp" onclick="toast('▶ Playing: Shadow Protocol')"><span class="iconify" data-icon="mdi:play"></span> Play</button>
+        <button class="bi" onclick="toast('More info...')"><span class="iconify" data-icon="mdi:information-outline"></span> More Info</button>
+      </div>
+    </div>
+    <div class="abg">U/A 16+</div>
+    <button class="hmu" id="muBtn" onclick="togMute()"><span class="iconify" data-icon="mdi:volume-off"></span></button>
+  </section>
+  <div class="cs"><div class="crw"><div class="rh"><h2 class="rti">Continue Watching</h2></div><div class="sl" id="cwSl"></div></div></div>
+  <div class="cs"><div class="crw"><div class="rh"><h2 class="rti">Because You Watched "Shadow Protocol"</h2></div><div class="sl" id="recSl"></div></div></div>
+  <div class="cs"><div class="crw"><div class="rh"><h2 class="rti">Top 10 Today</h2><button class="rsa">See All <span class="iconify" data-icon="mdi:chevron-right"></span></button></div><div class="sl" id="t10Sl"></div></div></div>
+  <div class="fb" onclick="toast('▶ Playing: The Last Horizon')">
+    <img src="https://picsum.photos/seed/horizon55/1400/500.jpg" alt=""/>
+    <div class="fbo"><div class="fbc">
+      <div class="fbl">★ Award Winning</div>
+      <h3 class="fbt">The Last Horizon</h3>
+      <p class="fbd">When the sun begins dying, one crew must travel beyond the known universe to find humanity's last hope.</p>
+      <div class="hbtns"><button class="bp" onclick="event.stopPropagation();toast('▶ Playing')"><span class="iconify" data-icon="mdi:play"></span> Play</button><button class="bi" onclick="event.stopPropagation();toast('Added to My List')"><span class="iconify" data-icon="mdi:plus"></span> My List</button></div>
+    </div></div>
+  </div>
+  <div class="cs"><div class="crw"><div class="rh"><h2 class="rti">New on NETFILEX</h2><button class="rsa">See All <span class="iconify" data-icon="mdi:chevron-right"></span></button></div><div class="sl" id="nwSl"></div></div></div>
+  <div class="cs"><div class="crw"><div class="rh"><h2 class="rti">Popular in Your Area</h2><button class="rsa">See All <span class="iconify" data-icon="mdi:chevron-right"></span></button></div><div class="sl" id="popSl"></div></div></div>
+  <section class="cta"><div class="ctag"></div><h2 class="fu">Start Watching <em>Today</em></h2><p class="fu" style="animation-delay:.1s">Unlimited movies, shows, music & more. From ₹149/month.</p><div class="ctaf fu" style="animation-delay:.2s"><input type="email" placeholder="Email address" id="ctaE"/><button onclick="ctaSub()">Get Started</button></div></section>
+  <section class="faq"><h2>Frequently Asked Questions</h2><div id="faqC"></div></section>
+  <footer class="ft"><div class="fts"><a href="#"><span class="iconify" data-icon="mdi:facebook"></span></a><a href="#"><span class="iconify" data-icon="mdi:instagram"></span></a><a href="#"><span class="iconify" data-icon="mdi:twitter"></span></a><a href="#"><span class="iconify" data-icon="mdi:youtube"></span></a></div><div class="ftl"><a href="#">Audio Description</a><a href="#">Help Centre</a><a href="#">Gift Cards</a><a href="#">Media Centre</a><a href="#">Investor Relations</a><a href="#">Jobs</a><a href="#">Terms of Use</a><a href="#">Privacy</a><a href="#">Legal Notices</a><a href="#">Cookie Preferences</a><a href="#">Corporate Info</a><a href="#">Contact</a></div><div class="ftc">© 2025 NETFILEX — Portfolio demo only.</div></footer>
+</div>
+
+<div class="pv" id="v-tv"><div class="pvh"><h1>TV Shows</h1><p>Browse series across every genre</p></div><div class="gtabs" id="tvGtabs"></div><div id="tvCt"></div></div>
+<div class="pv" id="v-movies"><div class="pvh"><h1>Movies</h1><p>Blockbusters, indies, and everything in between</p></div><div class="gtabs" id="mvGtabs"></div><div id="mvCt"></div></div>
+<div class="pv" id="v-new"><div class="pvh"><h1>New & Popular</h1><p>The latest releases everyone's talking about</p></div><div id="nwCt"></div></div>
+<div class="pv" id="v-music"><div class="pvh"><h1>Music</h1><p>Discover songs, albums and playlists</p></div><div id="muCt"></div></div>
+<div class="pv" id="v-list"><div class="pvh"><h1>My List</h1><p>Your saved shows, movies, seasons and music</p></div><div id="listCt"></div></div>
+</div>
+
+<div class="np" id="npBar">
+  <img class="np-art" id="npArt" src="https://picsum.photos/seed/npdef/96/96.jpg" alt=""/>
+  <div class="np-info"><div class="np-title" id="npTitle">No track playing</div><div class="np-artist" id="npArtist">—</div></div>
+  <div class="np-ctrl">
+    <button class="np-b" onclick="toast('Shuffle on')"><span class="iconify" data-icon="mdi:shuffle"></span></button>
+    <button class="np-b" onclick="toast('Previous')"><span class="iconify" data-icon="mdi:skip-previous"></span></button>
+    <button class="np-b main" id="npPlayBtn" onclick="togPlay()"><span class="iconify" data-icon="mdi:play"></span></button>
+    <button class="np-b" onclick="toast('Next')"><span class="iconify" data-icon="mdi:skip-next"></span></button>
+    <button class="np-b" onclick="toast('Repeat off')"><span class="iconify" data-icon="mdi:repeat"></span></button>
+  </div>
+  <div class="np-prog"><span class="np-time" id="npCur">1:24</span><div class="np-bar"><div class="np-fill" id="npFill"></div></div><span class="np-time" id="npTot">3:45</span></div>
+  <div class="np-vol"><span class="iconify" data-icon="mdi:volume-high"></span><div class="np-vbar"><div class="np-vfill"></div></div></div>
+</div>
+
+<div class="mo" id="setModal" onclick="if(event.target===this)closeSet()">
+  <div class="md">
+    <div class="mh"><h2>Settings</h2><button class="mcl" onclick="closeSet()"><span class="iconify" data-icon="mdi:close"></span></button></div>
+    <div class="mbd">
+      <div class="sgrp"><div class="sgrpt">Profile</div><div class="prow"><div class="pavt" id="sInit">A</div><div class="pinf"><div class="pnm" id="sName">User</div><div class="pem" id="sEmail">user@example.com</div><div class="ppl">Premium Plan · 4K + HDR + Music</div></div></div></div>
+      <div class="sgrp"><div class="sgrpt">Playback</div>
+        <div class="sitem"><div><div class="slab">Autoplay next episode</div></div><div class="tgl on" onclick="this.classList.toggle('on');toast('Updated')"></div></div>
+        <div class="sitem"><div><div class="slab">Autoplay previews</div></div><div class="tgl" onclick="this.classList.toggle('on');toast('Updated')"></div></div>
+        <div class="sitem"><div><div class="slab">Video Quality</div></div><select class="sel" onchange="toast('Quality: '+this.value)"><option>Auto</option><option>4K Ultra HD</option><option>1080p HD</option><option>720p</option></select></div>
+      </div>
+      <div class="sgrp"><div class="sgrpt">Audio & Music</div>
+        <div class="sitem"><div><div class="slab">Language</div></div><select class="sel" onchange="toast('Language updated')"><option>English</option><option>हिन्दी</option></select></div>
+        <div class="sitem"><div><div class="slab">Music Audio Quality</div></div><select class="sel" onchange="toast('Audio: '+this.value)"><option>Very High</option><option>High</option><option>Normal</option><option>Data Saver</option></select></div>
+        <div class="sitem"><div><div class="slab">Crossfade Songs</div></div><div class="tgl on" onclick="this.classList.toggle('on');toast('Updated')"></div></div>
+      </div>
+      <div class="sgrp"><div class="sgrpt">Notifications</div>
+        <div class="sitem"><div><div class="slab">Push Notifications</div></div><div class="tgl on" onclick="this.classList.toggle('on');toast('Updated')"></div></div>
+        <div class="sitem"><div><div class="slab">New Music Friday</div></div><div class="tgl on" onclick="this.classList.toggle('on');toast('Updated')"></div></div>
+      </div>
+      <div class="sgrp"><div class="sgrpt">Downloads</div>
+        <div class="sitem"><div><div class="slab">Wi-Fi Only</div></div><div class="tgl on" onclick="this.classList.toggle('on');toast('Updated')"></div></div>
+        <div class="sitem"><div><div class="slab">Download Quality</div></div><select class="sel"><option>Standard</option><option>High</option></select></div>
+      </div>
+      <button class="sout" onclick="doSignOut()">Sign Out of NETFILEX</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="iconify" data-icon="mdi:check-circle"></span><span id="tMsg"></span></div>
+
+<script>
+var cwD=[{t:"Midnight Echo",s:"S2 E4",p:65,seed:"cw-m9"},{t:"Crimson Tide",s:"S1 E8",p:30,seed:"cw-cr9"},{t:"Neon Streets",s:"S3 E2",p:80,seed:"cw-ne9"},{t:"Binary Code",s:"S1 E5",p:45,seed:"cw-bi9"},{t:"Glass Empire",s:"S2 E1",p:12,seed:"cw-gl9"},{t:"Iron Valley",s:"S1 E10",p:90,seed:"cw-ir9"},{t:"Dark Matter",s:"S2 E7",p:55,seed:"cw-da9"},{t:"Lost Signal",s:"S1 E3",p:20,seed:"cw-lo9"}];
+var recD=[{t:"The Silent Wave",m:"94%",y:"2025",seed:"rc-si9"},{t:"Phantom Edge",m:"91%",y:"2024",seed:"rc-ph9"},{t:"Zero Gravity",m:"93%",y:"2025",seed:"rc-ze9"},{t:"Warzone Alpha",m:"87%",y:"2024",seed:"rc-wa9"},{t:"Deadlock",m:"89%",y:"2025",seed:"rc-de9"},{t:"Thunder Strike",m:"86%",y:"2024",seed:"rc-ts9"},{t:"Black Ops Zero",m:"92%",y:"2025",seed:"rc-bo9"},{t:"The Eliminator",m:"88%",y:"2024",seed:"rc-el9"},{t:"Apex Predator",m:"90%",y:"2025",seed:"rc-ap9"},{t:"Final Breach",m:"95%",y:"2024",seed:"rc-fb9"}];
+var t10D=[{t:"Shadow Protocol",seed:"t10-sh9"},{t:"Midnight Echo",seed:"t10-mi9"},{t:"Dark Matter",seed:"t10-da9"},{t:"The Last Horizon",seed:"t10-ho9"},{t:"Crimson Tide",seed:"t10-cr9"},{t:"Zero Gravity",seed:"t10-ze9"},{t:"Binary Code",seed:"t10-bi9"},{t:"Glass Empire",seed:"t10-gl9"},{t:"The Silent Wave",seed:"t10-si9"},{t:"Phantom Edge",seed:"t10-ph9"}];
+var nwD=[{t:"Ocean's Remorse",m:"92%",y:"2025",seed:"nw-oc9"},{t:"Velvet Underworld",m:"88%",y:"2025",seed:"nw-ve9"},{t:"Arctic Dawn",m:"90%",y:"2025",seed:"nw-ar9"},{t:"Crown of Ash",m:"93%",y:"2025",seed:"nw-cro9"},{t:"Ember Falls",m:"87%",y:"2025",seed:"nw-em9"},{t:"Rapid Fire",m:"91%",y:"2025",seed:"nw-ra9"},{t:"Shadow Dance",m:"89%",y:"2025",seed:"nw-sd9"},{t:"Iron Siege",m:"94%",y:"2025",seed:"nw-is9"}];
+var popD=[{t:"The Grand Illusion",m:"97%",y:"2024",seed:"po-gr9"},{t:"Extraction Point",m:"96%",y:"2025",seed:"po-ex9"},{t:"The Last Horizon",m:"95%",y:"2024",seed:"po-ho9"},{t:"Final Breach",m:"95%",y:"2024",seed:"po-fb9"},{t:"Shadow Protocol",m:"98%",y:"2025",seed:"po-sh9"},{t:"Dark Matter",m:"96%",y:"2025",seed:"po-da9"},{t:"Crown of Ash",m:"94%",y:"2025",seed:"po-cro9"},{t:"Zero Gravity",m:"93%",y:"2025",seed:"po-ze9"},{t:"Phantom Edge",m:"91%",y:"2024",seed:"po-ph9"},{t:"Arctic Dawn",m:"90%",y:"2025",seed:"po-ar9"}];
+
+var faqD=[
+  {q:"What is NETFILEX?",a:"A streaming service with movies, TV shows, music, and more on thousands of devices."},
+  {q:"How much does it cost?",a:"Plans from ₹149/month (Mobile) to ₹649/month (Premium 4K + HDR + Music)."},
+  {q:"Where can I watch?",a:"Anywhere — phone, tablet, Smart TV, laptop, or any browser."},
+  {q:"Can I download content?",a:"Yes! Download shows, movies, and songs for offline viewing on Premium plans."},
+  {q:"Is music included?",a:"Absolutely. NETFILEX Music is included in all plans with curated playlists and albums."}
+];
+
+var tvShows={
+  All:[{t:"Midnight Echo",d:"A detective uncovers patterns linking cold cases.",m:"95%",y:"2024",tags:["Thriller","Mystery"],seasons:3,ep:"S3 E8",newEp:true,seed:"tv-mi9"},{t:"The Family Code",d:"Three generations navigate devastating secrets.",m:"92%",y:"2025",tags:["Drama","Family"],seasons:4,ep:"S4 E12",seed:"tv-fa9"},{t:"Stellar Drift",d:"Astronauts find something ancient in the asteroid belt.",m:"97%",y:"2025",tags:["Sci-Fi","Space"],seasons:2,ep:"S2 E6",newEp:true,seed:"tv-st9"},{t:"Laugh Track",d:"A washed-up comedian tries a comeback.",m:"88%",y:"2024",tags:["Comedy"],seasons:3,ep:"S3 E10",seed:"tv-la9"},{t:"Crimson Valley",d:"A small town's dark history resurfaces.",m:"93%",y:"2025",tags:["Thriller","Crime"],seasons:2,ep:"S2 E4",seed:"tv-cri9"},{t:"Love in Transit",d:"Two strangers keep meeting on the same train.",m:"85%",y:"2025",tags:["Romance"],seasons:1,ep:"S1 E8",newEp:true,seed:"tv-lo9"},{t:"The Deep Below",d:"Something terrifying lurks in the Mariana Trench.",m:"90%",y:"2024",tags:["Horror","Sci-Fi"],seasons:1,ep:"S1 E6",seed:"tv-de9"},{t:"Neon Samurai",d:"Cyberpunk retelling of the last samurai.",m:"96%",y:"2025",tags:["Anime","Action"],seasons:2,ep:"S2 E10",seed:"tv-ne9"},{t:"Planet Earth: Next",d:"The next chapter of our planet.",m:"94%",y:"2025",tags:["Documentary"],seasons:1,ep:"S1 E4",newEp:true,seed:"tv-pl9"},{t:"Binary Hearts",d:"An AI develops emotions and falls in love.",m:"89%",y:"2025",tags:["Sci-Fi","Romance"],seasons:1,ep:"S1 E6",seed:"tv-bi9"}],
+  Action:[{t:"Warzone Alpha",d:"Elite squad in dangerous zones.",m:"91%",y:"2025",tags:["Action","War"],seasons:2,ep:"S2 E5",newEp:true,seed:"tv-wa9"},{t:"Iron Fist Rising",d:"Martial arts underground tournament.",m:"93%",y:"2024",tags:["Action"],seasons:3,ep:"S3 E8",seed:"tv-if9"},{t:"Extraction Unit",d:"Rescue team pulls off impossible missions.",m:"94%",y:"2025",tags:["Action","Thriller"],seasons:1,ep:"S1 E6",newEp:true,seed:"tv-eu9"}],
+  Comedy:[{t:"Laugh Track",d:"Washed-up comedian tries a comeback.",m:"88%",y:"2024",tags:["Comedy"],seasons:3,ep:"S3 E10",seed:"tv-lt9"},{t:"Roommate Rules",d:"Four mismatched roommates.",m:"86%",y:"2025",tags:["Comedy","Sitcom"],seasons:2,ep:"S2 E8",seed:"tv-rr9"},{t:"Office Wars",d:"Corporate satire with dysfunctional team.",m:"90%",y:"2024",tags:["Comedy","Satire"],seasons:5,ep:"S5 E14",seed:"tv-ow9"}],
+  Drama:[{t:"The Family Code",d:"Three generations navigate secrets.",m:"92%",y:"2025",tags:["Drama"],seasons:4,ep:"S4 E12",seed:"tv-fc9"},{t:"Broken Crown",d:"Political drama about power and legacy.",m:"95%",y:"2025",tags:["Drama","Political"],seasons:2,ep:"S2 E6",newEp:true,seed:"tv-bc9"},{t:"Silent Witness",d:"Courtroom drama.",m:"91%",y:"2024",tags:["Drama","Legal"],seasons:3,ep:"S3 E10",seed:"tv-sw9"}],
+  "Sci-Fi":[{t:"Stellar Drift",d:"Astronauts find something ancient.",m:"97%",y:"2025",tags:["Sci-Fi"],seasons:2,ep:"S2 E6",newEp:true,seed:"tv-sd9"},{t:"Binary Hearts",d:"An AI develops emotions.",m:"89%",y:"2025",tags:["Sci-Fi","Romance"],seasons:1,ep:"S1 E6",seed:"tv-bh9"},{t:"Quantum Break",d:"Time fractures threaten reality.",m:"94%",y:"2024",tags:["Sci-Fi"],seasons:2,ep:"S2 E8",seed:"tv-qb9"}],
+  Thriller:[{t:"Midnight Echo",d:"Detective uncovers cold case patterns.",m:"95%",y:"2024",tags:["Thriller"],seasons:3,ep:"S3 E8",seed:"tv-me9"},{t:"Crimson Valley",d:"Small town's dark history.",m:"93%",y:"2025",tags:["Thriller","Crime"],seasons:2,ep:"S2 E4",seed:"tv-cv9"},{t:"The Watcher",d:"Someone is always watching.",m:"90%",y:"2025",tags:["Thriller"],seasons:1,ep:"S1 E4",newEp:true,seed:"tv-tw9"}],
+  Horror:[{t:"The Deep Below",d:"Terror in the Mariana Trench.",m:"90%",y:"2024",tags:["Horror"],seasons:1,ep:"S1 E6",seed:"tv-db9"},{t:"Whisper House",d:"A house that remembers.",m:"88%",y:"2025",tags:["Horror"],seasons:2,ep:"S2 E4",seed:"tv-wh9"},{t:"Flesh and Bone",d:"The cure is worse than the disease.",m:"87%",y:"2024",tags:["Horror","Medical"],seasons:1,ep:"S1 E8",seed:"tv-fb9"}],
+  Romance:[{t:"Love in Transit",d:"Two strangers on the same train.",m:"85%",y:"2025",tags:["Romance"],seasons:1,ep:"S1 E8",newEp:true,seed:"tv-li9"},{t:"Paris Letters",d:"Love story through letters.",m:"91%",y:"2024",tags:["Romance","Drama"],seasons:1,ep:"S1 E6",seed:"tv-pll9"}],
+  Documentary:[{t:"Planet Earth: Next",d:"The next chapter of our planet.",m:"94%",y:"2025",tags:["Documentary"],seasons:1,ep:"S1 E4",newEp:true,seed:"tv-pe9"},{t:"Inside the Algorithm",d:"How tech shapes what we think.",m:"92%",y:"2025",tags:["Documentary","Tech"],seasons:1,ep:"S1 E6",seed:"tv-ia9"}],
+  Anime:[{t:"Neon Samurai",d:"Last samurai in cyberpunk neo-Tokyo.",m:"96%",y:"2025",tags:["Anime"],seasons:2,ep:"S2 E10",seed:"tv-ns9"},{t:"Spirit Blade",d:"Swordsman hunts demons.",m:"93%",y:"2024",tags:["Anime","Fantasy"],seasons:1,ep:"S1 E12",seed:"tv-sb9"},{t:"Mecha Uprising",d:"Giant robots defend Earth.",m:"91%",y:"2025",tags:["Anime"],seasons:3,ep:"S3 E6",newEp:true,seed:"tv-mu9"}]
+};
+
+var movies={
+  All:[{t:"Shadow Protocol",m:"98%",y:"2025",seed:"mv-sh9",dur:"2h 14m",tags:["Action","Thriller"]},{t:"The Grand Illusion",m:"97%",y:"2024",seed:"mv-gr9",dur:"2h 8m",tags:["Drama","Mystery"]},{t:"The Last Horizon",m:"95%",y:"2024",seed:"mv-ho9",dur:"2h 32m",tags:["Sci-Fi"]},{t:"Extraction Point",m:"96%",y:"2025",seed:"mv-ex9",dur:"1h 58m",tags:["Action"]},{t:"Final Breach",m:"95%",y:"2024",seed:"mv-fb9",dur:"2h 5m",tags:["Thriller"]},{t:"Dark Matter",m:"96%",y:"2025",seed:"mv-da9",dur:"2h 20m",tags:["Sci-Fi","Mystery"]},{t:"Crown of Ash",m:"94%",y:"2025",seed:"mv-cr9",dur:"1h 52m",tags:["Drama"]},{t:"Zero Gravity",m:"93%",y:"2025",seed:"mv-ze9",dur:"1h 48m",tags:["Sci-Fi"]},{t:"Arctic Dawn",m:"90%",y:"2025",seed:"mv-ar9",dur:"2h 1m",tags:["Thriller"]},{t:"Ocean's Remorse",m:"92%",y:"2025",seed:"mv-oc9",dur:"2h 15m",tags:["Crime","Drama"]}],
+  Action:[{t:"Shadow Protocol",m:"98%",y:"2025",seed:"mv-s29",dur:"2h 14m",tags:["Action"]},{t:"Extraction Point",m:"96%",y:"2025",seed:"mv-e29",dur:"1h 58m",tags:["Action"]},{t:"Rapid Fire",m:"91%",y:"2025",seed:"mv-r29",dur:"1h 45m",tags:["Action"]},{t:"Iron Siege",m:"94%",y:"2025",seed:"mv-i29",dur:"2h 3m",tags:["Action","War"]}],
+  Drama:[{t:"The Grand Illusion",m:"97%",y:"2024",seed:"mv-g29",dur:"2h 8m",tags:["Drama"]},{t:"Ocean's Remorse",m:"92%",y:"2025",seed:"mv-o29",dur:"2h 15m",tags:["Drama"]},{t:"Crown of Ash",m:"94%",y:"2025",seed:"mv-c29",dur:"1h 52m",tags:["Drama"]}],
+  "Sci-Fi":[{t:"The Last Horizon",m:"95%",y:"2024",seed:"mv-l29",dur:"2h 32m",tags:["Sci-Fi"]},{t:"Dark Matter",m:"96%",y:"2025",seed:"mv-d29",dur:"2h 20m",tags:["Sci-Fi"]},{t:"Zero Gravity",m:"93%",y:"2025",seed:"mv-z29",dur:"1h 48m",tags:["Sci-Fi"]}],
+  Thriller:[{t:"Final Breach",m:"95%",y:"2024",seed:"mv-f29",dur:"2h 5m",tags:["Thriller"]},{t:"Arctic Dawn",m:"90%",y:"2025",seed:"mv-a29",dur:"2h 1m",tags:["Thriller"]},{t:"Deadlock",m:"89%",y:"2025",seed:"mv-dl9",dur:"1h 55m",tags:["Thriller"]}],
+  Comedy:[{t:"Laugh Track: The Movie",m:"86%",y:"2025",seed:"mv-lt9",dur:"1h 42m",tags:["Comedy"]},{t:"Roommate Rules: Film",m:"84%",y:"2025",seed:"mv-rr9",dur:"1h 38m",tags:["Comedy"]}],
+  Horror:[{t:"The Deep Below",m:"90%",y:"2024",seed:"mv-db9",dur:"1h 50m",tags:["Horror"]},{t:"Whisper House",m:"88%",y:"2025",seed:"mv-wh9",dur:"1h 47m",tags:["Horror"]}],
+  Romance:[{t:"Paris Letters",m:"91%",y:"2024",seed:"mv-pl9",dur:"1h 55m",tags:["Romance"]},{t:"Love in Transit",m:"85%",y:"2025",seed:"mv-li9",dur:"1h 40m",tags:["Romance"]}],
+  Documentary:[{t:"Inside the Algorithm",m:"92%",y:"2025",seed:"mv-ia9",dur:"1h 35m",tags:["Documentary"]},{t:"Planet Earth: Next",m:"94%",y:"2025",seed:"mv-pe9",dur:"2h 10m",tags:["Documentary"]}],
+  Anime:[{t:"Neon Samurai: The Film",m:"96%",y:"2025",seed:"mv-ns9",dur:"1h 52m",tags:["Anime"]},{t:"Spirit Blade: Requiem",m:"93%",y:"2024",seed:"mv-sb9",dur:"1h 45m",tags:["Anime"]}]
+};
+
+var songs=[
+  {t:"Blinding Lights",a:"The Weeknd",dur:"3:20",seed:"sg-bl",album:"After Hours"},
+  {t:"Levitating",a:"Dua Lipa",dur:"3:23",seed:"sg-lev",album:"Future Nostalgia"},
+  {t:"Starboy",a:"The Weeknd ft. Daft Punk",dur:"3:50",seed:"sg-sta",album:"Starboy"},
+  {t:"Heat Waves",a:"Glass Animals",dur:"3:58",seed:"sg-hw",album:"Dreamland"},
+  {t:"As It Was",a:"Harry Styles",dur:"2:47",seed:"sg-aiw",album:"Harry's House"},
+  {t:"Shivers",a:"Ed Sheeran",dur:"3:27",seed:"sg-shi",album:"="},
+  {t:"Stay",a:"The Kid LAROI & Justin Bieber",dur:"2:21",seed:"sg-stay",album:"F*CK LOVE 3"},
+  {t:"Save Your Tears",a:"The Weeknd",dur:"3:35",seed:"sg-syt",album:"After Hours"},
+  {t:"Peaches",a:"Justin Bieber",dur:"3:18",seed:"sg-pea",album:"Justice"},
+  {t:"Montero",a:"Lil Nas X",dur:"2:17",seed:"sg-mon",album:"Montero"},
+  {t:"Bad Habits",a:"Ed Sheeran",dur:"3:51",seed:"sg-bad",album:"="},
+  {t:"Watermelon Sugar",a:"Harry Styles",dur:"2:54",seed:"sg-ws",album:"Fine Line"},
+  {t:"drivers license",a:"Olivia Rodrigo",dur:"4:02",seed:"sg-dl",album:"SOUR"},
+  {t:"good 4 u",a:"Olivia Rodrigo",dur:"2:58",seed:"sg-g4u",album:"SOUR"},
+  {t:"Kiss Me More",a:"Doja Cat ft. SZA",dur:"3:28",seed:"sg-kmm",album:"Planet Her"},
+  {t:"Industry Baby",a:"Lil Nas X & Jack Harlow",dur:"3:32",seed:"sg-ib",album:"Montero"},
+  {t:"Take My Breath",a:"The Weeknd",dur:"3:40",seed:"sg-tmb",album:"Dawn FM"},
+  {t:"Easy On Me",a:"Adele",dur:"3:44",seed:"sg-eom",album:"30"},
+  {t:"Cold Heart",a:"Elton John & Dua Lipa",dur:"3:33",seed:"sg-ch",album:"The Lockdown Sessions"},
+  {t:"Butter",a:"BTS",dur:"2:44",seed:"sg-btr",album:"Butter"},
+  {t:"Midnight City",a:"M83",dur:"4:03",seed:"sg-mc",album:"Hurry Up"},
+  {t:"Electric Feel",a:"MGMT",dur:"3:49",seed:"sg-ef",album:"Oracular Spectacular"},
+  {t:"Faded",a:"Alan Walker",dur:"3:32",seed:"sg-fad",album:"Different World"},
+  {t:"Alone",a:"Marshmello",dur:"3:42",seed:"sg-alo",album:"Joytime"},
+  {t:"Sunset Lover",a:"Petit Biscuit",dur:"3:38",seed:"sg-sl2",album:"Presence"},
+  {t:"Purple Rain",a:"Prince",dur:"8:41",seed:"sg-pr",album:"Purple Rain"},
+  {t:"Bohemian Rhapsody",a:"Queen",dur:"5:55",seed:"sg-br",album:"A Night at the Opera"},
+  {t:"Breathe Me",a:"Sia",dur:"4:33",seed:"sg-bm",album:"Colour the Small One"},
+  {t:"Ocean Eyes",a:"Billie Eilish",dur:"3:20",seed:"sg-oe",album:"Don't Smile At Me"},
+  {t:"Cruel Summer",a:"Taylor Swift",dur:"2:58",seed:"sg-cs",album:"Lover"}
+];
+
+var playlists=[
+  {name:"Chill Night Vibes",count:24,seed:"pl-ch9"},
+  {name:"Workout Energy",count:32,seed:"pl-wo9"},
+  {name:"Movie Soundtracks",count:18,seed:"pl-ms9"},
+  {name:"Focus and Study",count:28,seed:"pl-fs9"},
+  {name:"Throwback Hits",count:40,seed:"pl-th9"},
+  {name:"Acoustic Sessions",count:15,seed:"pl-as9"},
+  {name:"Road Trip Anthems",count:35,seed:"pl-rt9"},
+  {name:"Late Night Lo-Fi",count:50,seed:"pl-ll9"}
+];
+
+var myListShows=[
+  {t:"Shadow Protocol",m:"98%",y:"2025",seed:"ml-sh9",seasons:1,ep:"S1"},
+  {t:"Stellar Drift",m:"97%",y:"2025",seed:"ml-st9",seasons:2,ep:"S2 E6"},
+  {t:"Neon Samurai",m:"96%",y:"2025",seed:"ml-ne9",seasons:2,ep:"S2 E10"},
+  {t:"The Last Horizon",m:"95%",y:"2024",seed:"ml-ho9",seasons:1,ep:"Film"},
+  {t:"Broken Crown",m:"95%",y:"2025",seed:"ml-bc9",seasons:2,ep:"S2 E6"},
+  {t:"Midnight Echo",m:"95%",y:"2024",seed:"ml-mi9",seasons:3,ep:"S3 E8"}
+];
+var myListMovies=[{t:"Dark Matter",m:"96%",y:"2025",seed:"ml-da9",dur:"2h 20m"},{t:"Extraction Point",m:"96%",y:"2025",seed:"ml-ex9",dur:"1h 58m"},{t:"Crown of Ash",m:"94%",y:"2025",seed:"ml-cr9",dur:"1h 52m"},{t:"Zero Gravity",m:"93%",y:"2025",seed:"ml-ze9",dur:"1h 48m"}];
+var myListSongs=songs.slice(0,14);
+
+function mkC(i){return '<div class="cd" onclick="toast(\'Opening: '+i.t+'\')"><img src="https://picsum.photos/seed/'+i.seed+'/450/256.jpg" alt="" loading="lazy"/><div class="cov"><div class="cot">'+i.t+'</div><div class="com"><span class="mm">'+i.m+'</span><span>'+i.y+'</span></div><div class="coa"><button class="cb pb" onclick="event.stopPropagation();toast(\'▶ Playing\')"><span class="iconify" data-icon="mdi:play"></span></button><button class="cb" onclick="event.stopPropagation();toast(\'✔ My List\')"><span class="iconify" data-icon="mdi:plus"></span></button><button class="cb" onclick="event.stopPropagation();toast(\'👍\')"><span class="iconify" data-icon="mdi:thumb-up-outline"></span></button><button class="cb" onclick="event.stopPropagation();toast(\'Info...\')"><span class="iconify" data-icon="mdi:chevron-down"></span></button></div></div></div>';}
+function mkCW(i){return '<div class="cwc" onclick="toast(\'▶ Resuming: '+i.t+'\')"><img src="https://picsum.photos/seed/'+i.seed+'/450/256.jpg" alt="" loading="lazy"/><div class="cwp"><div class="cwpb" style="width:'+i.p+'%"></div></div><div class="cwi"><div class="cwit">'+i.t+'</div><div class="cwis">'+i.s+'</div></div></div>';}
+function mkT(i,n){return '<div class="t10" onclick="toast(\''+i.t+'\')"><div class="t10n">'+(n+1)+'</div><img class="t10i" src="https://picsum.photos/seed/'+i.seed+'/230/344.jpg" alt="" loading="lazy"/></div>';}
+
+function mkWide(i,type){
+  var badges='';
+  if(type==='tv'&&i.seasons)badges+='<span class="sb-season">'+i.seasons+' Season'+(i.seasons>1?'s':'')+'</span>';
+  if(type==='tv'&&i.newEp)badges+='<span class="sb-new">NEW EP</span>';
+  if(type==='mv'&&i.dur)badges+='<span class="sb-dur">'+i.dur+'</span>';
+  var extra=i.ep?'<span style="font-size:10px;color:'+(i.newEp?'var(--cr)':'var(--t3)')+';font-weight:'+(i.newEp?'700':'500')+';margin-left:auto">'+i.ep+'</span>':'';
+  return '<div class="wc" onclick="toast(\''+( type==='tv'?'▶ '+i.t+' — '+i.ep:'▶ Playing: '+i.t)+'\')"><img src="https://picsum.photos/seed/'+i.seed+'/620/350.jpg" alt="" loading="lazy"/><div class="s-badge">'+badges+'</div><div class="wov"><div class="wvt">'+i.t+'</div><div class="wvm">'+(i.m?'<span class="mm">'+i.m+'</span><span>'+i.y+'</span>':(i.dur?'<span>'+i.dur+'</span>':''))+extra+'</div><div class="wvd">'+(i.d||'')+'</div><div class="wvtag">'+(i.tags||[]).map(function(t){return '<span>'+t+'</span>';}).join('')+'</div></div></div>';
+}
+
+function mkSong(s){
+  var title=s.t.replace(/'/g,"\\'");
+  var artist=s.a.replace(/'/g,"\\'");
+  return '<div class="sc" onclick="playSong(\''+title+'\',\''+artist+'\',\''+s.seed+'\')"><img class="sc-art" src="https://picsum.photos/seed/'+s.seed+'/100/100.jpg" alt="" loading="lazy"/><div class="sc-info"><div class="sc-t">'+s.t+'</div><div class="sc-a">'+s.a+'</div><div class="sc-meta"><span class="sc-dur">'+s.dur+'</span><span class="sc-album">'+s.album+'</span></div></div><button class="sc-play" onclick="event.stopPropagation();playSong(\''+title+'\',\''+artist+'\',\''+s.seed+'\')"><span class="iconify" data-icon="mdi:play"></span></button></div>';
+}
+
+document.getElementById('cwSl').innerHTML=cwD.map(mkCW).join('');
+document.getElementById('recSl').innerHTML=recD.map(mkC).join('');
+document.getElementById('t10Sl').innerHTML=t10D.map(mkT).join('');
+document.getElementById('nwSl').innerHTML=nwD.map(mkC).join('');
+document.getElementById('popSl').innerHTML=popD.map(mkC).join('');
+document.getElementById('faqC').innerHTML=faqD.map(function(f){return '<div class="fi"><div class="fq" onclick="tfaq(this)"><span>'+f.q+'</span><span class="iconify" data-icon="mdi:plus"></span></div><div class="fa"><p>'+f.a+'</p></div></div>';}).join('');
+
+var tvG=['All','Action','Comedy','Drama','Sci-Fi','Thriller','Horror','Romance','Documentary','Anime'];
+document.getElementById('tvGtabs').innerHTML=tvG.map(function(g){return '<button class="gtab'+(g==='All'?' ac':'')+'" onclick="filtTV(\''+g+'\',this)">'+g+'</button>';}).join('');
+function filtTV(g,el){document.querySelectorAll('#tvGtabs .gtab').forEach(function(t){t.classList.remove('ac')});el.classList.add('ac');renderTV(g);}
+function renderTV(g){
+  var d=tvShows[g]||[];
+  var h='<div class="crw"><div class="sl" style="gap:12px">'+d.map(function(i){return mkWide(i,'tv');}).join('')+'</div></div>';
+  if(g==='All'){
+    h+='<div class="crw"><div class="rh"><h2 class="rti">🔥 New Episodes This Week</h2></div><div class="sl" style="gap:12px">'+tvShows.All.filter(function(i){return i.newEp;}).map(function(i){return mkWide(i,'tv');}).join('')+'</div></div>';
+    h+='<div class="crw"><div class="rh"><h2 class="rti">Binge-Worthy Dramas</h2></div><div class="sl" style="gap:12px">'+tvShows.Drama.map(function(i){return mkWide(i,'tv');}).join('')+'</div></div>';
+    h+='<div class="crw"><div class="rh"><h2 class="rti">Top Anime Series</h2></div><div class="sl" style="gap:12px">'+tvShows.Anime.map(function(i){return mkWide(i,'tv');}).join('')+'</div></div>';
+  }
+  document.getElementById('tvCt').innerHTML=h;
+}
+renderTV('All');
+
+var mvG=['All','Action','Drama','Sci-Fi','Thriller','Comedy','Horror','Romance','Documentary','Anime'];
+document.getElementById('mvGtabs').innerHTML=mvG.map(function(g){return '<button class="gtab'+(g==='All'?' ac':'')+'" onclick="filtMV(\''+g+'\',this)">'+g+'</button>';}).join('');
+function filtMV(g,el){document.querySelectorAll('#mvGtabs .gtab').forEach(function(t){t.classList.remove('ac')});el.classList.add('ac');renderMV(g);}
+function renderMV(g){
+  var d=movies[g]||[];
+  var h='<div class="crw"><div class="sl" style="gap:12px">'+d.map(function(i){return mkWide(i,'mv');}).join('')+'</div></div>';
+  if(g==='All'){
+    h+='<div class="crw"><div class="rh"><h2 class="rti">⭐ Highest Rated</h2></div><div class="sl" style="gap:9px">'+d.filter(function(i){return parseInt(i.m)>=95;}).map(mkC).join('')+'</div></div>';
+    h+='<div class="crw"><div class="rh"><h2 class="rti">💎 Hidden Gems</h2></div><div class="sl" style="gap:9px">'+d.slice(5).map(mkC).join('')+'</div></div>';
+  }
+  document.getElementById('mvCt').innerHTML=h;
+}
+renderMV('All');
+
+document.getElementById('nwCt').innerHTML=
+  '<div class="crw"><div class="rh"><h2 class="rti">🔥 Trending This Week</h2></div><div class="sl" style="gap:9px">'+nwD.map(mkC).join('')+'</div></div>'+
+  '<div class="crw"><div class="rh"><h2 class="rti">🎬 Just Released Movies</h2></div><div class="sl" style="gap:12px">'+movies.All.slice(0,6).map(function(i){return Object.assign({},i,{d:"Fresh release.",seed:i.seed+'nr'});}).map(function(i){return mkWide(i,'mv');}).join('')+'</div></div>'+
+  '<div class="crw"><div class="rh"><h2 class="rti">📺 New TV Episodes</h2></div><div class="sl" style="gap:12px">'+tvShows.All.filter(function(i){return i.newEp;}).map(function(i){return mkWide(i,'tv');}).join('')+'</div></div>'+
+  '<div class="crw"><div class="rh"><h2 class="rti">🎵 New Music Drops</h2></div><div class="sg">'+songs.slice(0,8).map(mkSong).join('')+'</div></div>';
+
+document.getElementById('muCt').innerHTML=
+  '<div class="ms"><div class="ms-title" style="color:var(--mu)"><span class="iconify" data-icon="mdi:music-note-eighth"></span>Featured Playlists</div><div class="plg">'+playlists.map(function(p){return '<div class="plc" onclick="toast(\'▶ Playing: '+p.name+'\')"><img src="https://picsum.photos/seed/'+p.seed+'/370/370.jpg" alt="" loading="lazy"/><button class="plp" onclick="event.stopPropagation();toast(\'▶ '+p.name+'\')"><span class="iconify" data-icon="mdi:play"></span></button><div class="plo"><div class="pln">'+p.name+'</div><div class="plcnt">'+p.count+' tracks</div></div></div>';}).join('')+'</div></div>'+
+  '<div class="ms"><div class="ms-title" style="color:var(--gd)"><span class="iconify" data-icon="mdi:fire"></span>Trending Songs</div><div class="sg">'+songs.slice(0,10).map(mkSong).join('')+'</div></div>'+
+  '<div class="ms"><div class="ms-title" style="color:var(--te)"><span class="iconify" data-icon="mdi:clock-outline"></span>Recently Added</div><div class="sg">'+songs.slice(10,20).map(mkSong).join('')+'</div></div>'+
+  '<div class="ms"><div class="ms-title" style="color:var(--cr)"><span class="iconify" data-icon="mdi:heart-outline"></span>Classic Favorites</div><div class="sg">'+songs.slice(20).map(mkSong).join('')+'</div></div>';
+
+function renderList(){
+  document.getElementById('listCt').innerHTML=
+    '<div class="ms"><div class="ms-title"><span class="iconify" data-icon="mdi:television-classic" style="color:var(--cr)"></span>Saved Shows</div><div class="sl" style="gap:12px">'+myListShows.map(function(i){var b=i.seasons?'<div class="s-badge"><span class="sb-season">'+(i.seasons>1?i.seasons+' Seasons':'S1')+'</span></div>':'';return '<div class="wc" onclick="toast(\'▶ '+i.t+' — '+i.ep+'\')"><img src="https://picsum.photos/seed/'+i.seed+'/620/350.jpg" alt="" loading="lazy"/>'+b+'<div class="wov"><div class="wvt">'+i.t+'</div><div class="wvm"><span class="mm">'+i.m+'</span><span>'+i.y+'</span><span style="margin-left:auto;font-size:10px;color:var(--t3)">'+i.ep+'</span></div></div></div>';}).join('')+'</div></div>'+
+    '<div class="ms"><div class="ms-title"><span class="iconify" data-icon="mdi:filmstrip" style="color:var(--or)"></span>Saved Movies</div><div class="sl" style="gap:12px">'+myListMovies.map(function(i){return '<div class="wc" onclick="toast(\'▶ '+i.t+'\')"><img src="https://picsum.photos/seed/'+i.seed+'/620/350.jpg" alt="" loading="lazy"/><div class="s-badge"><span class="sb-dur">'+i.dur+'</span></div><div class="wov"><div class="wvt">'+i.t+'</div><div class="wvm"><span class="mm">'+i.m+'</span><span>'+i.y+'</span></div></div></div>';}).join('')+'</div></div>'+
+    '<div class="ms"><div class="ms-title"><span class="iconify" data-icon="mdi:music-note" style="color:var(--mu)"></span>Saved Playlists</div><div class="plg">'+playlists.slice(0,6).map(function(p){return '<div class="plc" onclick="toast(\'▶ '+p.name+'\')"><img src="https://picsum.photos/seed/'+p.seed+'l/370/370.jpg" alt="" loading="lazy"/><button class="plp" onclick="event.stopPropagation();toast(\'▶ '+p.name+'\')"><span class="iconify" data-icon="mdi:play"></span></button><div class="plo"><div class="pln">'+p.name+'</div><div class="plcnt">'+p.count+' tracks</div></div></div>';}).join('')+'</div></div>'+
+    '<div class="ms"><div class="ms-title"><span class="iconify" data-icon="mdi:heart" style="color:var(--cr)"></span>Liked Songs</div><div class="sg">'+myListSongs.map(mkSong).join('')+'</div></div>';
+}
+renderList();
+
+var playing=false;
+function playSong(t,a,s){
+  document.getElementById('npTitle').textContent=t;
+  document.getElementById('npArtist').textContent=a;
+  document.getElementById('npArt').src='https://picsum.photos/seed/'+s+'/100/100.jpg';
+  document.getElementById('npBar').classList.add('show');
+  playing=true;
+  document.getElementById('npPlayBtn').innerHTML='<span class="iconify" data-icon="mdi:pause"></span>';
+  toast('🎵 Now playing: '+t);
+  var w=35;var f=document.getElementById('npFill');
+  clearInterval(window._pr);window._pr=setInterval(function(){w+=.3;if(w>100)w=0;f.style.width=w+'%';},300);
+}
+function togPlay(){playing=!playing;document.getElementById('npPlayBtn').innerHTML=playing?'<span class="iconify" data-icon="mdi:pause"></span>':'<span class="iconify" data-icon="mdi:play"></span>';toast(playing?'▶ Playing':'⏸ Paused');}
+
+function openSearch(){document.getElementById('searchOv').classList.add('show');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('searchIn').focus();},200);}
+function closeSearch(){document.getElementById('searchOv').classList.remove('show');document.body.style.overflow='';document.getElementById('searchIn').value='';document.getElementById('searchRes').innerHTML='';}
+function doSearch(v){
+  var r=document.getElementById('searchRes');if(!v.trim()){r.innerHTML='';return;}
+  var q=v.toLowerCase();
+  var all=[].concat(tvShows.All.map(function(i){return Object.assign({},i,{type:'TV Show'});}),movies.All.map(function(i){return Object.assign({},i,{type:'Movie'});}),songs.map(function(i){return Object.assign({},i,{type:'Song',m:''});})).filter(function(i){return i.t.toLowerCase().indexOf(q)!==-1||(i.a&&i.a.toLowerCase().indexOf(q)!==-1);});
+  if(!all.length){r.innerHTML='<div style="text-align:center;padding:40px;color:var(--t3)">No results for "'+v+'"</div>';return;}
+  r.innerHTML='<h3>'+all.length+' results</h3>'+all.slice(0,8).map(function(i){
+    var img=i.type==='Song'?'https://picsum.photos/seed/'+i.seed+'/100/100.jpg':'https://picsum.photos/seed/'+i.seed+'/100/64.jpg';
+    var sub=i.type==='Song'?i.a:i.type==='TV Show'?(i.seasons||'')+' Season'+((i.seasons||0)>1?'s':''):(i.dur||i.y);
+    var title=i.t.replace(/'/g,"\\'");
+    var artist=i.a?i.a.replace(/'/g,"\\'"):'';
+    return '<div class="sr-item" onclick="closeSearch();'+(i.type==='Song'?'playSong(\''+title+'\',\''+artist+'\',\''+i.seed+'\')':'toast(\'▶ '+i.t+'\')')+'"><img src="'+img+'" alt=""/><div><div class="sr-t">'+i.t+'</div><div class="sr-s">'+sub+'</div></div><div class="sr-type">'+i.type+'</div></div>';
+  }).join('');
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();});
+
+function go(p){
+  document.querySelectorAll('.ntb').forEach(function(t){t.classList.toggle('ac',t.dataset.p===p);});
+  ['home','tv','movies','new','music','list'].forEach(function(v){var el=document.getElementById('v-'+v);if(el)el.classList.toggle('act',v===p);});
+  window.scrollTo(0,0);
+}
+
+function doLogin(e){
+  if(e)e.preventDefault();
+  var em=document.getElementById('le').value.trim();
+  if(e&&!em.includes('@')){document.getElementById('lerr').style.display='block';return false;}
+  document.getElementById('lerr').style.display='none';
+  var nm=em?em.split('@')[0]:'Guest';
+  document.getElementById('sName').textContent=nm.charAt(0).toUpperCase()+nm.slice(1);
+  document.getElementById('sEmail').textContent=em||'guest@netfilex.com';
+  document.getElementById('sInit').textContent=nm.charAt(0).toUpperCase();
+  document.getElementById('loginScreen').style.opacity='0';
+  document.getElementById('loginScreen').style.transition='opacity .6s';
+  setTimeout(function(){
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('app').style.display='block';
+    toast('Welcome, '+nm.charAt(0).toUpperCase()+nm.slice(1)+'!');
+  },600);
+  return false;
+}
+function doSignOut(){closeSet();document.getElementById('app').style.display='none';document.getElementById('loginScreen').style.display='flex';document.getElementById('loginScreen').style.opacity='1';document.getElementById('le').value='';document.getElementById('lp').value='';go('home');toast('Signed out');}
+
+function openSet(){document.getElementById('setModal').classList.add('sh');document.body.style.overflow='hidden';}
+function closeSet(){document.getElementById('setModal').classList.remove('sh');document.body.style.overflow='';}
+
+function tfaq(el){var it=el.parentElement,w=it.classList.contains('ac');document.querySelectorAll('.fi').forEach(function(i){i.classList.remove('ac');});if(!w)it.classList.add('ac');}
+
+var mut=true;function togMute(){mut=!mut;document.getElementById('muBtn').innerHTML=mut?'<span class="iconify" data-icon="mdi:volume-off"></span>':'<span class="iconify" data-icon="mdi:volume-high"></span>';toast(mut?'Sound muted':'Sound on');}
+
+var _tt;function toast(m){var t=document.getElementById('toast');document.getElementById('tMsg').textContent=m;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(function(){t.classList.remove('show');},2400);}
+
+function ctaSub(){var v=document.getElementById('ctaE').value.trim();if(!v||!v.includes('@')){toast('Enter a valid email');return;}toast('Check '+v+' for next steps');document.getElementById('ctaE').value='';}
+
+var nbb=document.getElementById('nb');window.addEventListener('scroll',function(){nbb.classList.toggle('sc',window.scrollY>40);});
+
+var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.style.animation='fiu .8s cubic-bezier(.25,1,.5,1) forwards';ob.unobserve(e.target);}});},{threshold:.05});
+document.querySelectorAll('.crw,.fi,.fb,.cta').forEach(function(el){el.style.opacity='0';ob.observe(el);});
+</script>
+</body>
+</html>
